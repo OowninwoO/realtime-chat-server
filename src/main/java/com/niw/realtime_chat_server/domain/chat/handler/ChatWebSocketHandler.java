@@ -2,6 +2,7 @@ package com.niw.realtime_chat_server.domain.chat.handler;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
@@ -22,9 +23,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
     public void afterConnectionEstablished(WebSocketSession session) {
         log.info("WebSocket 연결 성공 sessionId={}", session.getId());
 
-        WebSocketSession decoratedSession =
-                new ConcurrentWebSocketSessionDecorator(
-                        session, SEND_TIME_LIMIT_MS, BUFFER_SIZE_LIMIT_BYTES);
+        WebSocketSession decoratedSession = new ConcurrentWebSocketSessionDecorator(session, SEND_TIME_LIMIT_MS, BUFFER_SIZE_LIMIT_BYTES);
         sessions.put(session.getId(), decoratedSession);
     }
 
