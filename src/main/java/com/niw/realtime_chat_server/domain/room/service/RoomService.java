@@ -15,6 +15,10 @@ public class RoomService {
     private final Map<Long, Room> rooms = new ConcurrentHashMap<>();
     private final AtomicLong sequence = new AtomicLong();
 
+    public boolean existsById(Long roomId) {
+        return rooms.containsKey(roomId);
+    }
+
     public Room createRoom() {
         Long roomId = sequence.incrementAndGet();
         Room room = new Room(roomId, "채팅방 " + roomId);
