@@ -1,12 +1,14 @@
 package com.niw.realtime_chat_server.domain.room.service;
 
 import com.niw.realtime_chat_server.domain.room.model.Room;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+@Slf4j
 @Service
 public class RoomService {
 
@@ -18,6 +20,7 @@ public class RoomService {
         Room room = new Room(roomId, "채팅방 " + roomId);
 
         rooms.put(roomId, room);
+        log.info("채팅방 생성 완료 roomId={} name={}", roomId, room.getName());
 
         return room;
     }
