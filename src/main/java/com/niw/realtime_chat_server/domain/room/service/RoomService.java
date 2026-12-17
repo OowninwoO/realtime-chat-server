@@ -4,6 +4,8 @@ import com.niw.realtime_chat_server.domain.room.model.Room;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -27,5 +29,11 @@ public class RoomService {
         log.info("채팅방 생성 완료 roomId={} name={}", roomId, room.getName());
 
         return room;
+    }
+
+    public List<Room> getRooms() {
+        return rooms.values().stream()
+                .sorted(Comparator.comparing(Room::getId).reversed())
+                .toList();
     }
 }
