@@ -1,7 +1,5 @@
 package com.niw.realtime_chat_server.domain.auth.service;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseToken;
 import com.niw.realtime_chat_server.domain.user.entity.User;
 import com.niw.realtime_chat_server.domain.user.repository.UserRepository;
@@ -15,12 +13,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final FirebaseAuth firebaseAuth;
     private final UserRepository userRepository;
 
-    public User login(String idToken) throws FirebaseAuthException {
-        FirebaseToken token = firebaseAuth.verifyIdToken(idToken);
-
+    public User login(FirebaseToken token) {
         return userRepository.findByFirebaseUid(token.getUid())
                 .orElseGet(() -> register(token));
     }
