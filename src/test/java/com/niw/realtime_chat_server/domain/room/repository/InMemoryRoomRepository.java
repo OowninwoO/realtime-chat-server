@@ -1,7 +1,6 @@
 package com.niw.realtime_chat_server.domain.room.repository;
 
 import com.niw.realtime_chat_server.domain.room.model.Room;
-import org.springframework.stereotype.Repository;
 
 import java.util.Comparator;
 import java.util.List;
@@ -9,7 +8,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-@Repository
 public class InMemoryRoomRepository implements RoomRepository {
 
     private final Map<Long, Room> rooms = new ConcurrentHashMap<>();
