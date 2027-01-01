@@ -1,39 +1,31 @@
 package com.niw.realtime_chat_server.domain.room.service;
 
 import com.niw.realtime_chat_server.domain.room.model.Room;
+import com.niw.realtime_chat_server.domain.room.repository.RoomRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class RoomService {
 
-    private final Map<Long, Room> rooms = new ConcurrentHashMap<>();
-    private final AtomicLong sequence = new AtomicLong();
+    private final RoomRepository roomRepository;
 
     public boolean existsById(Long roomId) {
-        return rooms.containsKey(roomId);
+        return roomRepository.existsById(roomId);
     }
 
     public Room createRoom() {
-        Long roomId = sequence.incrementAndGet();
-        Room room = new Room(roomId, "채팅방 " + roomId);
-
-        rooms.put(roomId, room);
-        log.info("채팅방 생성 완료 roomId={} name={}", roomId, room.getName());
-
+        Room room = roomRepository.create();
+        log.info("채팅방 생성 완료 roomId={} name={}", room.getId(), room.getName());
         return room;
     }
 
     public List<Room> getRooms() {
-        return rooms.values().stream()
-                .sorted(Comparator.comparing(Room::getId).reversed())
-                .toList();
+        return roomRepository.findAll();
     }
 }
