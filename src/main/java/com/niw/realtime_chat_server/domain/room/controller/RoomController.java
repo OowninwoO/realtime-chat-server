@@ -1,6 +1,6 @@
 package com.niw.realtime_chat_server.domain.room.controller;
 
-import com.niw.realtime_chat_server.domain.room.model.Room;
+import com.niw.realtime_chat_server.domain.room.entity.Room;
 import com.niw.realtime_chat_server.domain.room.service.RoomService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

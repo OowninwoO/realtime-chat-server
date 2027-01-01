@@ -1,7 +1,8 @@
 package com.niw.realtime_chat_server.domain.room.repository;
 
-import com.niw.realtime_chat_server.domain.room.model.Room;
+import com.niw.realtime_chat_server.domain.room.entity.Room;
 
+import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +22,8 @@ public class InMemoryRoomRepository implements RoomRepository {
     @Override
     public Room create() {
         Long roomId = sequence.incrementAndGet();
-        Room room = new Room(roomId, "채팅방 " + roomId);
+        Instant now = Instant.now();
+        Room room = new Room(roomId, "채팅방 " + roomId, now, now);
 
         rooms.put(roomId, room);
 

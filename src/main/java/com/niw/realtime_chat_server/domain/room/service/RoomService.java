@@ -1,6 +1,6 @@
 package com.niw.realtime_chat_server.domain.room.service;
 
-import com.niw.realtime_chat_server.domain.room.model.Room;
+import com.niw.realtime_chat_server.domain.room.entity.Room;
 import com.niw.realtime_chat_server.domain.room.repository.RoomRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
