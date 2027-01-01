@@ -5,6 +5,7 @@ import com.niw.realtime_chat_server.domain.room.repository.RoomRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -19,13 +20,15 @@ public class RoomService {
         return roomRepository.existsById(roomId);
     }
 
+    @Transactional
     public Room createRoom() {
-        Room room = roomRepository.create();
+        Room room = roomRepository.save(new Room("채팅방"));
+        room.changeName("채팅방 " + room.getId());
         log.info("채팅방 생성 완료 roomId={} name={}", room.getId(), room.getName());
         return room;
     }
 
     public List<Room> getRooms() {
-        return roomRepository.findAll();
+        return roomRepository.findAllByOrderByIdDesc();
     }
 }
